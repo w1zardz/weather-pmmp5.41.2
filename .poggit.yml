@@ -1,0 +1,11 @@
+--- # Poggit-CI Manifest
+build-by-default: true
+branches:
+  - master
+projects:
+  WeatherControl:
+    path: ""
+    model: default
+    type: plugin
+    framework: default
+    lang: php
