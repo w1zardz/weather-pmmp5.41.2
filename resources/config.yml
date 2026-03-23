@@ -1,0 +1,19 @@
+# WeatherControl Configuration
+# by w1zardz
+
+# Language: "en" (English) or "ru" (Russian)
+language: "en"
+
+# Default weather when a world loads
+# Options: clear, rain, thunder
+default-weather: "clear"
+
+# Whether to broadcast weather change messages to all players
+broadcast-changes: true
+
+# Per-world weather settings (optional)
+# worlds:
+#   world:
+#     default-weather: "rain"
+#   nether:
+#     default-weather: "clear"

@@ -1,0 +1,16 @@
+# English Language File — WeatherControl
+
+prefix: "§b§lWeather §8» §r"
+
+weather-changed: "§aWeather changed to §e{weather} §ain world §e{world}§a."
+weather-broadcast: "§7Weather in §f{world} §7is now §f{weather}§7."
+weather-already-set: "§cWeather is already §e{weather} §cin this world."
+weather-invalid: "§cInvalid weather type! Use: §eclear§c, §erain§c, or §ethunder§c."
+world-not-found: "§cWorld §e{world} §cnot found."
+no-permission: "§cYou don't have permission to change the weather."
+usage: "§eUsage: §f/weather <clear|rain|thunder> [world]"
+console-specify-world: "§cPlease specify a world when running from console."
+
+weather-name-clear: "Clear"
+weather-name-rain: "Rain"
+weather-name-thunder: "Thunder"

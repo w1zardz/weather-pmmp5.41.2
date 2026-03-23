@@ -1,0 +1,16 @@
+# Русский языковой файл — WeatherControl
+
+prefix: "§b§lПогода §8» §r"
+
+weather-changed: "§aПогода изменена на §e{weather} §aв мире §e{world}§a."
+weather-broadcast: "§7Погода в мире §f{world} §7теперь §f{weather}§7."
+weather-already-set: "§cВ этом мире уже стоит погода §e{weather}§c."
+weather-invalid: "§cНеверный тип погоды! Используйте: §eclear§c, §erain§c или §ethunder§c."
+world-not-found: "§cМир §e{world} §cне найден."
+no-permission: "§cУ вас нет прав на изменение погоды."
+usage: "§eИспользование: §f/weather <clear|rain|thunder> [мир]"
+console-specify-world: "§cУкажите мир при использовании из консоли."
+
+weather-name-clear: "Ясно"
+weather-name-rain: "Дождь"
+weather-name-thunder: "Гроза"

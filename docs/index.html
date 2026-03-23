@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="theme-color" content="#1a1a2e">
+    <meta name="color-scheme" content="dark">
+
+    <!-- SEO -->
+    <title>WeatherControl — Weather Plugin for PocketMine-MP 5 | Minecraft Bedrock</title>
+    <meta name="description" content="Free weather control plugin for PocketMine-MP 5. Change rain, thunder, clear sky on your Minecraft Bedrock Edition server. Multilingual, lightweight, per-world support.">
+    <meta name="keywords" content="PocketMine-MP, PocketMine, PMMP, PocketMine-MP 5, PMMP5, weather plugin, Minecraft Bedrock, Minecraft PE, Pocket Edition, Bedrock Edition, server plugin, weather control, rain plugin, thunder plugin, PocketMine plugin, MCPE plugin, Minecraft server, PHP plugin">
+    <meta name="author" content="w1zardz">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://w1zardz.github.io/weather-pmmp5/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="WeatherControl — PocketMine-MP 5 Weather Plugin">
+    <meta property="og:description" content="Free weather control plugin for PocketMine-MP 5. Rain, thunder, clear sky for Minecraft Bedrock Edition servers.">
+    <meta property="og:url" content="https://w1zardz.github.io/weather-pmmp5/">
+    <meta property="og:site_name" content="WeatherControl">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="WeatherControl — PocketMine-MP 5 Weather Plugin">
+    <meta name="twitter:description" content="Free weather control plugin for PocketMine-MP 5. Rain, thunder, clear sky for Minecraft Bedrock servers.">
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "WeatherControl",
+        "description": "Advanced weather control plugin for PocketMine-MP 5 Minecraft Bedrock Edition servers",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "PocketMine-MP 5",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "author": {
+            "@type": "Person",
+            "name": "w1zardz",
+            "url": "https://github.com/w1zardz"
+        },
+        "softwareVersion": "1.0.0",
+        "url": "https://w1zardz.github.io/weather-pmmp5/",
+        "downloadUrl": "https://github.com/w1zardz/weather-pmmp5/releases",
+        "codeRepository": "https://github.com/w1zardz/weather-pmmp5"
+    }
+    </script>
+
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #0f0f1a;
+            --surface: #1a1a2e;
+            --surface2: #16213e;
+            --accent: #0ea5e9;
+            --accent2: #6366f1;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --radius: 16px;
+            --max-w: 900px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* === HERO === */
+        .hero {
+            position: relative;
+            padding: 80px 20px 60px;
+            text-align: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 40%, #16213e 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(14, 165, 233, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 30%, rgba(99, 102, 241, 0.06) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-2%, 2%); }
+        }
+
+        .hero-icon {
+            font-size: 72px;
+            margin-bottom: 16px;
+            display: block;
+            filter: drop-shadow(0 0 20px rgba(14, 165, 233, 0.4));
+        }
+
+        .hero h1 {
+            font-size: clamp(28px, 6vw, 48px);
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero p {
+            font-size: clamp(16px, 3vw, 20px);
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+
+        .hero-badges {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .badge-api { background: rgba(14, 165, 233, 0.15); color: var(--accent); }
+        .badge-free { background: rgba(34, 197, 94, 0.15); color: var(--success); }
+        .badge-lang { background: rgba(99, 102, 241, 0.15); color: #a5b4fc; }
+
+        .hero-btns {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(14, 165, 233, 0.3);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 6px 30px rgba(14, 165, 233, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 2px solid rgba(255,255,255,0.15);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            background: rgba(14, 165, 233, 0.05);
+        }
+
+        /* === CONTENT === */
+        .content {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 48px 0;
+        }
+
+        h2 {
+            font-size: clamp(22px, 4vw, 32px);
+            font-weight: 700;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        h2 .icon { font-size: 28px; }
+
+        /* === FEATURES GRID === */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .feature {
+            background: var(--surface);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: var(--radius);
+            padding: 24px;
+            transition: border-color 0.3s, transform 0.2s;
+        }
+
+        .feature:hover {
+            border-color: rgba(14, 165, 233, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .feature-icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .feature h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .feature p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* === COMMANDS TABLE === */
+        .table-wrap {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border-radius: var(--radius);
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th {
+            background: var(--surface2);
+            padding: 14px 16px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid rgba(255,255,255,0.04);
+        }
+
+        tr:hover td {
+            background: rgba(14, 165, 233, 0.03);
+        }
+
+        code {
+            background: rgba(14, 165, 233, 0.1);
+            color: var(--accent);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+            font-size: 13px;
+        }
+
+        /* === CONFIG CODE BLOCK === */
+        .code-block {
+            background: var(--surface);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: var(--radius);
+            padding: 24px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .code-block pre {
+            font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--text-muted);
+            white-space: pre;
+            margin: 0;
+        }
+
+        .code-block .comment { color: #4a5568; }
+        .code-block .key { color: var(--accent); }
+        .code-block .val { color: var(--success); }
+
+        /* === INSTALL STEPS === */
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .step {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            background: var(--surface);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: var(--radius);
+            padding: 20px;
+        }
+
+        .step-num {
+            flex-shrink: 0;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 16px;
+            color: #fff;
+        }
+
+        .step-text h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .step-text p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* === FOOTER === */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* === MOBILE OPTIMIZATIONS === */
+        @media (max-width: 640px) {
+            .hero {
+                padding: 60px 16px 40px;
+            }
+
+            .hero-icon {
+                font-size: 56px;
+            }
+
+            .btn {
+                padding: 12px 22px;
+                font-size: 15px;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+                padding: 0 20px;
+            }
+
+            section {
+                padding: 32px 0;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .feature {
+                padding: 20px;
+            }
+
+            .step {
+                padding: 16px;
+            }
+
+            th, td {
+                padding: 10px 12px;
+            }
+
+            .code-block {
+                padding: 16px;
+                border-radius: 12px;
+            }
+
+            .code-block pre {
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .hero h1 {
+                font-size: 24px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .badge {
+                font-size: 12px;
+                padding: 5px 10px;
+            }
+        }
+
+        /* Tap targets for mobile — minimum 44px */
+        @media (pointer: coarse) {
+            .btn {
+                min-height: 48px;
+            }
+
+            td, th {
+                min-height: 44px;
+            }
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero" role="banner">
+    <span class="hero-icon" aria-hidden="true">⛅</span>
+    <h1>WeatherControl</h1>
+    <p>Advanced weather control plugin for PocketMine-MP&nbsp;5. Rain, thunder, clear sky — all with one command.</p>
+
+    <div class="hero-badges" aria-label="Plugin badges">
+        <span class="badge badge-api">API 5.0.0</span>
+        <span class="badge badge-free">Free &amp; Open Source</span>
+        <span class="badge badge-lang">EN / RU</span>
+    </div>
+
+    <div class="hero-btns">
+        <a href="https://github.com/w1zardz/weather-pmmp5/releases" class="btn btn-primary" aria-label="Download plugin">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download
+        </a>
+        <a href="https://github.com/w1zardz/weather-pmmp5" class="btn btn-outline" aria-label="View source on GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+        </a>
+    </div>
+</header>
+
+<main class="content" role="main">
+
+    <!-- Features -->
+    <section id="features" aria-labelledby="features-title">
+        <h2 id="features-title"><span class="icon" aria-hidden="true">✨</span> Features</h2>
+        <div class="features">
+            <article class="feature">
+                <span class="feature-icon" aria-hidden="true">🌤</span>
+                <h3>Clear Sky</h3>
+                <p>Instantly clear the weather. Stop rain and thunder with a single command.</p>
+            </article>
+            <article class="feature">
+                <span class="feature-icon" aria-hidden="true">🌧</span>
+                <h3>Rain</h3>
+                <p>Make it rain with beautiful particle effects visible to all players in the world.</p>
+            </article>
+            <article class="feature">
+                <span class="feature-icon" aria-hidden="true">⛈</span>
+                <h3>Thunderstorm</h3>
+                <p>Enable thunderstorms with dramatic lightning effects for an immersive experience.</p>
+            </article>
+            <article class="feature">
+                <span class="feature-icon" aria-hidden="true">🌍</span>
+                <h3>Per-World</h3>
+                <p>Change weather independently in each world. Perfect for multi-world servers.</p>
+            </article>
+            <article class="feature">
+                <span class="feature-icon" aria-hidden="true">🌐</span>
+                <h3>Multilingual</h3>
+                <p>Full English and Russian language support. Switch in config.yml anytime.</p>
+            </article>
+            <article class="feature">
+                <span class="feature-icon" aria-hidden="true">⚡</span>
+                <h3>Lightweight</h3>
+                <p>Zero TPS impact. Optimized network packets, no scheduled tasks, pure performance.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- Installation -->
+    <section id="install" aria-labelledby="install-title">
+        <h2 id="install-title"><span class="icon" aria-hidden="true">📦</span> Installation</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-text">
+                    <h3>Download</h3>
+                    <p>Get the latest <code>.phar</code> from <a href="https://github.com/w1zardz/weather-pmmp5/releases" style="color:var(--accent)">GitHub Releases</a></p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-text">
+                    <h3>Install</h3>
+                    <p>Place the <code>.phar</code> file into your server's <code>plugins/</code> folder</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <div class="step-text">
+                    <h3>Restart</h3>
+                    <p>Restart your PocketMine-MP server to load the plugin</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">4</div>
+                <div class="step-text">
+                    <h3>Configure</h3>
+                    <p>Edit <code>plugin_data/WeatherControl/config.yml</code> to set language and preferences</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Commands -->
+    <section id="commands" aria-labelledby="commands-title">
+        <h2 id="commands-title"><span class="icon" aria-hidden="true">💻</span> Commands</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Command</th>
+                        <th>Description</th>
+                        <th>Permission</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>/weather clear</code></td>
+                        <td>Set weather to clear sky</td>
+                        <td><code>weathercontrol.command</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>/weather rain</code></td>
+                        <td>Start rain</td>
+                        <td><code>weathercontrol.command</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>/weather thunder</code></td>
+                        <td>Start thunderstorm</td>
+                        <td><code>weathercontrol.command</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>/weather rain world2</code></td>
+                        <td>Start rain in specific world</td>
+                        <td><code>weathercontrol.command</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Configuration -->
+    <section id="config" aria-labelledby="config-title">
+        <h2 id="config-title"><span class="icon" aria-hidden="true">⚙️</span> Configuration</h2>
+        <div class="code-block">
+            <pre><span class="comment"># WeatherControl config.yml</span>
+
+<span class="key">language</span>: <span class="val">"en"</span>        <span class="comment"># "en" or "ru"</span>
+<span class="key">default-weather</span>: <span class="val">"clear"</span> <span class="comment"># clear, rain, thunder</span>
+<span class="key">broadcast-changes</span>: <span class="val">true</span>  <span class="comment"># notify players</span></pre>
+        </div>
+    </section>
+
+</main>
+
+<footer role="contentinfo">
+    <p>Made with ❤️ by <a href="https://github.com/w1zardz">w1zardz</a> — Free &amp; open source under MIT License</p>
+    <p style="margin-top: 8px; font-size: 12px; color: #4a5568;">
+        PocketMine-MP plugin · Minecraft Bedrock Edition · Pocket Edition · MCPE · Weather Control
+    </p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+name: WeatherControl
+version: 1.0.0
+api: 5.0.0
+main: w1zardz\WeatherControl\Main
+author: w1zardz
+description: Advanced weather control plugin with beautiful effects and multilingual support
+website: https://w1zardz.github.io/weather-pmmp5/
+commands:
+  weather:
+    description: Change the weather in your world
+    usage: "/weather <clear|rain|thunder> [world]"
+    permission: weathercontrol.command
+permissions:
+  weathercontrol.command:
+    description: Allows changing weather
+    default: op
